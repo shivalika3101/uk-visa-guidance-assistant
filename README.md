@@ -2,7 +2,7 @@
 
 A chatbot that answers questions about the UK Student, Graduate and Skilled Worker visas using only official GOV.UK pages. Every answer comes with numbered citations, a "last updated" date, and an honest "I don't know" when the pages don't cover the question.
 
-**Live demo:** (coming soon)
+**Live demo:** https://uk-visa-guide.streamlit.app
 
 > Note: this is information only, not legal advice. Always check the linked GOV.UK page or speak to a regulated immigration adviser before making decisions.
 
