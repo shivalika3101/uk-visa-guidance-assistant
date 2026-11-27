@@ -52,18 +52,21 @@ def get_api_key():
     """Find the Groq key: .env / environment locally, Streamlit secrets when deployed."""
     key = os.getenv("GROQ_API_KEY")
     secret_names = []
+    problem = ""
     if not key:
         try:
             import streamlit as st
 
             secret_names = list(st.secrets.keys())  # names only, never values
             key = st.secrets.get("GROQ_API_KEY")
-        except Exception:
+        except Exception as error:
+            # Only the error type, so no secret text can leak into the message
+            problem = f" Reading Streamlit secrets failed ({type(error).__name__})."
             key = None
     if not key:
         raise RuntimeError(
             "No GROQ_API_KEY found in environment variables or Streamlit secrets. "
-            f"Secret names the app can see: {secret_names or 'none'}"
+            f"Secret names the app can see: {secret_names or 'none'}.{problem}"
         )
     return key
 
