@@ -48,11 +48,24 @@ Rules:
 _client = None
 
 
+def get_api_key():
+    """Find the Groq key: .env / environment locally, Streamlit secrets when deployed."""
+    key = os.getenv("GROQ_API_KEY")
+    if not key:
+        try:
+            import streamlit as st
+
+            key = st.secrets.get("GROQ_API_KEY")
+        except Exception:
+            key = None
+    return key
+
+
 def get_client():
     """Create the Groq client once and reuse it."""
     global _client
     if _client is None:
-        _client = Groq()  # finds GROQ_API_KEY automatically
+        _client = Groq(api_key=get_api_key())
     return _client
 
 
